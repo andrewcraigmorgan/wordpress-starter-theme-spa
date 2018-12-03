@@ -87,8 +87,13 @@ html {
 /*
  * Typography
  */
+
 body {
-    line-height: 1;
+    .ems(14);
+    font-family: @body_font;
+    color: @text_color;
+    font-family: @primary_font;
+    line-height: 24px;
 }
 
 a {
@@ -169,29 +174,9 @@ h6 {
 }
 
 /*
- * Site Styles
- */
-.wrapper {
-    max-width: @wrapper_width;
-    margin: 0 auto;
-    .clearfix();
-}
-
-body {
-    .ems(14);
-    line-height: 1.462;
-    font-family: @body_font;
-    min-width: 320px;
-    max-width: 100%;
-    color: @text_color;
-    font-weight: normal;
-    font-family: @primary_font;
-    line-height: 24px;
-}
-
-/*
  * Site Logo
  */
+
 .logo {
     float: left;
     padding: 0;
