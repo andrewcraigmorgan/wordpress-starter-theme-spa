@@ -1,2 +1,16 @@
+# Ignore build files
+
+/min
+/dynamic.less
+/node_modules
+/gulpfile.js
+/package.json
+/package-lock.json
+/vendor
+/composer.lock
+
+# Ignore error logs
 error_log
-dynamic.less
+
+# Ignore wordfence-waf.php
+wordfence-waf.php
