@@ -1,0 +1,11 @@
+{
+    "require": {
+        "fzaninotto/faker": "^1.8",
+        "illuminate/database": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mtc\\Plugins\\": "../../../wp-content/plugins/"
+        }
+    }
+}
