@@ -26,6 +26,7 @@
         "dropzone": "^5.5.1",
         "fitvids": "^2.0.0",
         "fs": "0.0.1-security",
+        "google-fonts-webpack-plugin": "^0.4.4",
         "gulp": "3.9.*",
         "gulp-clean-css": "4.0.*",
         "gulp-concat": "2.6.*",
