@@ -54,6 +54,14 @@ const config = {
             // both options are optional
             filename: "[name].css",
             chunkFilename: "[id].css"
+        }),
+        new GoogleFontsPlugin({
+            fonts: [
+                {
+                    family: "Open+Sans",
+                    variants: ["300", "400", "400italic", "500", "600", "700"]
+                }
+            ]
         })
     ],
     resolve: {
