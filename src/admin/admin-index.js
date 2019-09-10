@@ -1,5 +1,5 @@
-/**
- * Admin assets index file
+/*
+ * Admin assets
  */
 
 window.$ = window.jQuery = require('jquery');
@@ -11,5 +11,17 @@ window.$ = window.jQuery = require('jquery');
  */
 window.Vue = require('vue');
 
-// Global (Always load last)
-require('../../../chop/js/global.js')
+// Vee validate
+import VeeValidate from 'vee-validate';
+
+// Vue Local Storage
+import VueLocalStorage from 'vue-localstorage';
+
+// Vue Resource
+import VueResource from 'vue-localstorage';
+
+Vue.use(VeeValidate);
+Vue.use(VueLocalStorage);
+
+// Admin Global (Always load last)
+require('../../../chop/js/admin/global.js')
