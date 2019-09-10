@@ -1,4 +1,0 @@
-<?php
-/*
- * Child theme functions
- */
