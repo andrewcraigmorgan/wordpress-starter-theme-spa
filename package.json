@@ -21,7 +21,6 @@
         "webpack-cli": "^3.3.7"
     },
     "dependencies": {
-        "@beyonk/google-fonts-webpack-plugin": "^1.2.3",
         "collect.js": "^4.6.2",
         "dotenv": "^6.1.0",
         "dropzone": "^5.5.1",

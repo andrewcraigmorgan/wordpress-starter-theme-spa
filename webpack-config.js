@@ -1,6 +1,5 @@
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const GoogleFontsPlugin = require("@beyonk/google-fonts-webpack-plugin");
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -40,24 +39,21 @@ const config = {
                 exclude: /node_modules/
             },
             {
-                test: /\.(woff|woff2|eot|ttf|otf|svg)$/,
-                use: [
-                    'file-loader'
-                ]
+                test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
+                use:[{
+                    loader : 'file-loader',
+                    options : {
+                        name : '[name].[ext]',
+                        outputPath : 'fonts/'
+                    }
+                }]
             }
+
         ]
     },
     // Add an instance of the MiniCssExtractPlugin to the plugins list
     // But remember - only for production!
     plugins: [
-        new GoogleFontsPlugin({
-            fonts: [
-                {
-                    family: "Open Sans",
-                    variants: ["300", "400", "400italic", "500", "600", "700"]
-                }
-            ]
-        }),
         new MiniCssExtractPlugin({
             // Options similar to the same options in webpackOptions.output
             // both options are optional
@@ -69,7 +65,8 @@ const config = {
         alias: {
             vue: 'vue/dist/vue.js'
         }
-    }
+    },
+    watch: true
 };
 
 // Export the config object.
