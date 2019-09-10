@@ -1,5 +1,6 @@
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const GoogleFontsPlugin = require("@beyonk/google-fonts-webpack-plugin");
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -49,19 +50,19 @@ const config = {
     // Add an instance of the MiniCssExtractPlugin to the plugins list
     // But remember - only for production!
     plugins: [
+        new GoogleFontsPlugin({
+            fonts: [
+                {
+                    family: "Open Sans",
+                    variants: ["300", "400", "400italic", "500", "600", "700"]
+                }
+            ]
+        }),
         new MiniCssExtractPlugin({
             // Options similar to the same options in webpackOptions.output
             // both options are optional
             filename: "[name].css",
             chunkFilename: "[id].css"
-        }),
-        new GoogleFontsPlugin({
-            fonts: [
-                {
-                    family: "Open+Sans",
-                    variants: ["300", "400", "400italic", "500", "600", "700"]
-                }
-            ]
         })
     ],
     resolve: {
