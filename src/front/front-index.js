@@ -1,6 +1,11 @@
+import Vue from 'vue';
+
 // Load front end styles
 import '../../styles/style.less';
+import 'vuetify/dist/vuetify.min.css';
+import '@mdi/font/css/materialdesignicons.css';
 
+// Load jQuery
 window.$ = window.jQuery = require('jquery');
 
 /**
@@ -12,18 +17,19 @@ window.Vue = require('vue');
 
 // Vee validate
 import VeeValidate from 'vee-validate';
+Vue.use(VeeValidate);
 
 // Vue Local Storage
 import VueLocalStorage from 'vue-localstorage';
+Vue.use(VueLocalStorage);
 
 // Vue Resource
 import VueResource from 'vue-localstorage';
 
-Vue.use(VeeValidate);
-Vue.use(VueLocalStorage);
+// Vuetify
+import Vuetify from 'vuetify';
 
-// Perfect scrollbar
-import perfectScrollbar from 'perfect-scrollbar';
+Vue.use(Vuetify);
 
 // Global functions
 require('../../../chop/js/functions.js')
@@ -42,5 +48,11 @@ require('../../../chop/js/plugins/number_arrows.js')
 require('../../../chop/js/plugins/fetch_polyfill.js')
 require('../../../chop/js/plugins/chop.js')
 
-// Global (Always load last)
-require('../../../chop/js/global.js')
+// Child script calling
+require('../../js/script.js')
+
+// Load Vue environment
+window.vue_environment = new Vue({
+    el: '.siteWrapper',
+    vuetify: new Vuetify()
+});
