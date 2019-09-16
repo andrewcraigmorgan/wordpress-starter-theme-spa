@@ -10,7 +10,6 @@
   },
   "main": "index.js",
   "dependencies": {
-    "chart.js": "^2.8.0",
     "collect.js": "^4.6.2",
     "dotenv": "^6.1.0",
     "dropzone": "^5.5.1",
