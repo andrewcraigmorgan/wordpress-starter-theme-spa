@@ -48,6 +48,9 @@ require('../../../chop/js/plugins/number_arrows.js')
 require('../../../chop/js/plugins/fetch_polyfill.js')
 require('../../../chop/js/plugins/chop.js')
 
+// Parent script file
+require('../../../chop/js/script.js')
+
 // Child script calling
 require('../../js/script.js')
 
