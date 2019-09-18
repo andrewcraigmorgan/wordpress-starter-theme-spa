@@ -1,21 +1,12 @@
-import Vue from 'vue';
+window.$ = window.jQuery = require('jquery');
 
 // Load front end styles
 import '../../styles/style.less';
-import 'vuetify/dist/vuetify.min.css';
-import '@mdi/font/css/materialdesignicons.css';
 
-// Load jQuery
-window.$ = window.jQuery = require('jquery');
-
-/**
- * Vue is a modern JavaScript library for building interactive web interfaces
- * using reactive data binding and reusable components. Vue's API is clean
- * and simple, leaving you to focus on building your next great project.
- */
+// Vue library
 window.Vue = require('vue');
 
-// Vee validate
+// Vee Validate
 import VeeValidate from 'vee-validate';
 Vue.use(VeeValidate);
 
@@ -25,11 +16,6 @@ Vue.use(VueLocalStorage);
 
 // Vue Resource
 import VueResource from 'vue-localstorage';
-
-// Vuetify
-import Vuetify from 'vuetify';
-
-Vue.use(Vuetify);
 
 // Global functions
 require('../../../chop/js/functions.js')
@@ -48,14 +34,15 @@ require('../../../chop/js/plugins/number_arrows.js')
 require('../../../chop/js/plugins/fetch_polyfill.js')
 require('../../../chop/js/plugins/chop.js')
 
-// Parent script file
+// Child script calling
 require('../../../chop/js/script.js')
 
 // Child script calling
 require('../../js/script.js')
 
-// Load Vue environment
-window.vue_environment = new Vue({
-    el: '.siteWrapper',
-    vuetify: new Vuetify()
+window.addEventListener('DOMContentLoaded',function () {
+    // Load Vue environment
+    window.vue_environment = new Vue({
+        el: '.siteWrapper'
+    });
 });
