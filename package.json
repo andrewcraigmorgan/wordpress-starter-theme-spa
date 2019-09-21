@@ -10,7 +10,6 @@
   },
   "main": "index.js",
   "dependencies": {
-    "chart.js": "^2.8.0",
     "collect.js": "^4.6.2",
     "dotenv": "^6.1.0",
     "dropzone": "^5.5.1",
@@ -35,8 +34,6 @@
     "path": "^0.12.7",
     "perfect-scrollbar": "^1.4.0",
     "replace-in-file": "^3.4.2",
-    "sass": "^1.22.12",
-    "sass-loader": "^8.0.0",
     "terser-webpack-plugin": "^2.0.1",
     "throttle-debounce": "^2.1.0",
     "vee-validate": "^2.1.7",
