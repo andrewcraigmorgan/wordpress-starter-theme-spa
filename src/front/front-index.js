@@ -17,6 +17,12 @@ Vue.use(VueLocalStorage);
 // Vue Resource
 import VueResource from 'vue-localstorage';
 
+// Perfect scrollbar
+import perfectScrollbar from 'perfect-scrollbar';
+
+// Lodash
+var _ = require('lodash');
+
 // Global functions
 require('../../../chop/js/functions.js')
 
