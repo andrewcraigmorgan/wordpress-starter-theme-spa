@@ -5,6 +5,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 // Configuration object.
 const config = {
+    // devtool: 'source-map',
     // Create the entry points.
     // One for frontend and one for the admin area.
     entry: {
@@ -26,6 +27,10 @@ const config = {
     module: {
         rules: [
             {
+                test: /\.css$/i,
+                use: ['style-loader', 'css-loader'],
+            },
+            {
                 test: /\.js$/,
                 exclude: /node_modules/
             },
@@ -39,9 +44,29 @@ const config = {
                 exclude: /node_modules/
             },
             {
-                test: /\.(woff|woff2|eot|ttf|otf|svg)$/,
+                test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
                 use: [
-                    'file-loader'
+                  {
+                    loader: 'file-loader',
+                    options: {
+                      name: '[name].[ext]',
+                      outputPath: 'fonts/',
+                      publicPath: '/wp-content/themes/opex/min/fonts/'
+                    }
+                  }
+                ]
+            },
+            {
+                test: /\.s(c|a)ss$/,
+                use: [
+                    'vue-style-loader',
+                    'css-loader', {
+                        loader: 'sass-loader',
+                        // Requires sass-loader@^7.0.0
+                        options: {
+                            implementation: require('sass')
+                        }
+                    }
                 ]
             }
         ]
@@ -49,12 +74,7 @@ const config = {
     // Add an instance of the MiniCssExtractPlugin to the plugins list
     // But remember - only for production!
     plugins: [
-        new MiniCssExtractPlugin({
-            // Options similar to the same options in webpackOptions.output
-            // both options are optional
-            filename: "[name].css",
-            chunkFilename: "[id].css"
-        })
+        new MiniCssExtractPlugin()
     ],
     resolve: {
         alias: {
