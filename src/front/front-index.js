@@ -18,7 +18,7 @@ Vue.use(VueLocalStorage);
 import VueResource from 'vue-localstorage';
 
 // Lodash
-var _ = require('lodash');
+const _ = require('lodash');
 
 // Global functions
 require('../../../chop/js/functions.js')
@@ -36,6 +36,9 @@ require('../../../chop/js/plugins/hover_intent.js')
 require('../../../chop/js/plugins/number_arrows.js')
 require('../../../chop/js/plugins/fetch_polyfill.js')
 require('../../../chop/js/plugins/chop.js')
+
+// Site scripts (child)
+require('../../js/site_scripts/debounce.js')
 
 // Child script calling
 require('../../../chop/js/script.js')
