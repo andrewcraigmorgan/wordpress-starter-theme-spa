@@ -2,6 +2,11 @@
   "name": "mtc-webpack",
   "version": "0.0.1",
   "description": "Builds assets through Webpack",
+  "repository": {
+    "type": "git",
+    "url": "git@bitbucket.org:mtcmedia/wordpress-chop-child.git"
+  },
+  "license": "GNU General Public License (GPL)",
   "author": "mtc.",
   "scripts": {
     "dev": "NODE_ENV=development webpack --mode=development --config webpack-config.js",
