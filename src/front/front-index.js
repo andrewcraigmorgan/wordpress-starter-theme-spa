@@ -37,9 +37,6 @@ require('../../../chop/js/plugins/number_arrows.js')
 require('../../../chop/js/plugins/fetch_polyfill.js')
 require('../../../chop/js/plugins/chop.js')
 
-// Site scripts (child)
-require('../../js/site_scripts/debounce.js')
-
 // Child script calling
 require('../../../chop/js/script.js')
 
