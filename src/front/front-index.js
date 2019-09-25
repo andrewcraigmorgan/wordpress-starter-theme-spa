@@ -17,6 +17,9 @@ Vue.use(VueLocalStorage);
 // Vue Resource
 import VueResource from 'vue-localstorage';
 
+// Lodash
+const _ = require('lodash');
+
 // Global functions
 require('../../../chop/js/functions.js')
 
