@@ -16,9 +16,8 @@ var fs = require('fs'),
     less = require('gulp-less'),
     minify_css = require('gulp-clean-css'),
     minify = require('gulp-minify'),
-    gutil = require('gulp-util'),
     cond = require('gulp-cond'),
-    production = gutil.env.production || process.env.NODE_ENV === 'production';
+    production = process.env.NODE_ENV === 'production';
 
 /**
  * JS task
