@@ -45,7 +45,16 @@ const config = {
             },
             {
                 test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
-                use: ['file-loader']
+                use: [
+                  {
+                    loader: 'file-loader',
+                    options: {
+                      name: '[name].[ext]',
+                      outputPath: 'fonts/',
+                      publicPath: 'fonts/'
+                    }
+                  }
+                ]
             },
             {
                 test: /\.s(c|a)ss$/,
