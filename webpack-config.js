@@ -51,7 +51,7 @@ const config = {
                     options: {
                       name: '[name].[ext]',
                       outputPath: 'fonts/',
-                      publicPath: '/wp-content/themes/opex/min/fonts/'
+                      publicPath: 'fonts/'
                     }
                   }
                 ]
