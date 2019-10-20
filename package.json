@@ -42,7 +42,6 @@
     "terser-webpack-plugin": "^2.0.1",
     "throttle-debounce": "^2.1.0",
     "vee-validate": "^2.1.7",
-    "vue-chartjs": "^3.4.2",
     "vue-localstorage": "^0.6.2",
     "vue-resource": "^1.5.1",
     "vue-style-loader": "^4.1.2",
