@@ -11,12 +11,8 @@ var fs = require('fs'),
     path = require('path'),
     gulp = require('gulp'),
     concat = require('gulp-concat'),
-    rename = require('gulp-rename'),
     terser = require('gulp-terser'),
-    less = require('gulp-less'),
     minify_css = require('gulp-clean-css'),
-    minify = require('gulp-minify'),
-    cond = require('gulp-cond'),
     production = process.env.NODE_ENV === 'production';
 
 /**
