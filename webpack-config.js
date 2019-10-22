@@ -10,8 +10,8 @@ const config = {
     // One for frontend and one for the admin area.
     entry: {
         // frontend and admin will replace the [name] portion of the output config below.
-        frontend: './src/front/front-index.js',
-        admin: './src/admin/admin-index.js'
+        frontend: ['core-js/stable', 'regenerator-runtime/runtime', './src/front/front-index.js'],
+        admin: ['core-js/stable', 'regenerator-runtime/runtime', './src/admin/admin-index.js']
     },
 
     // Create the output files.
@@ -32,6 +32,21 @@ const config = {
             },
             {
                 test: /\.js$/,
+                use: {
+                    loader: 'babel-loader',
+                    options: {
+                        presets: [
+                            [
+                                '@babel/preset-env',
+                                {
+                                    'targets': {
+                                        'ie': '11'
+                                    }
+                                }
+                            ]
+                        ]
+                    }
+                },
                 exclude: /node_modules/
             },
             {
@@ -46,14 +61,14 @@ const config = {
             {
                 test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
                 use: [
-                  {
-                    loader: 'file-loader',
-                    options: {
-                      name: '[name].[ext]',
-                      outputPath: 'fonts/',
-                      publicPath: 'fonts/'
+                    {
+                        loader: 'file-loader',
+                        options: {
+                            name: '[name].[ext]',
+                            outputPath: 'fonts/',
+                            publicPath: 'fonts/'
+                        }
                     }
-                  }
                 ]
             },
             {
