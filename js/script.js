@@ -7,7 +7,7 @@ jQuery(document).ready(function ($) {
     $.mtcMobileMenu({
         move_site : true,
         position: 'left',
-        is_fixed: true
+        is_fixed: false
     });
 
 }); // document ready

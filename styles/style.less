@@ -64,6 +64,18 @@
 @mtc_blue: #0f55c4;
 
 /*
+ * Mobile Menu
+ */
+@flyout_breakpoint: 767px;
+@flyout_width: 80%;
+@flyout_button: #fff;
+@flyout_background: rgba(50, 50, 50, 0.97);
+@flyout_transition_time: 0.3s;
+
+@flyout: ~"all and (max-width: @{flyout_breakpoint})";
+@above_flyout: ~"all and (min-width: @{flyout_breakpoint})";
+
+/*
  * Media Query Breakpoints
  */
 @desktop: ~"all and (min-width: " (@wrapper_width + 20) ~ ")";
