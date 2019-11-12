@@ -37,10 +37,13 @@ require('../../../chop/js/plugins/number_arrows.js')
 require('../../../chop/js/plugins/fetch_polyfill.js')
 require('../../../chop/js/plugins/chop.js')
 
-// Child script calling
+// Slick Carousel
+import 'slick-carousel';
+
+// Parent script file
 require('../../../chop/js/script.js')
 
-// Child script calling
+// Child script file
 require('../../js/script.js')
 
 window.addEventListener('DOMContentLoaded',function () {
