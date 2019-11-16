@@ -2,6 +2,9 @@
  * Admin assets
  */
 
+// Import variables
+import './admin.less'
+
 /**
  * Vue is a modern JavaScript library for building interactive web interfaces
  * using reactive data binding and reusable components. Vue's API is clean
