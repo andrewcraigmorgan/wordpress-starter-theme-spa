@@ -1,7 +1,6 @@
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-
-const isProduction = process.env.NODE_ENV === 'production';
+const is_production = process.env.NODE_ENV === 'production';
 
 // Configuration object.
 const config = {
@@ -20,7 +19,7 @@ const config = {
         // [name] allows for the entry object keys to be used as file names.
         filename: 'js/[name].js',
         // Specify the path to the JS files.
-        path: path.resolve(__dirname, 'min')
+        path: __dirname + '/min',
     },
     // Setup a loader to transpile down the latest and great JavaScript so older browsers
     // can understand it.
@@ -52,21 +51,20 @@ const config = {
             {
                 test: /\.less$/,
                 use: [
-                    isProduction ? MiniCssExtractPlugin.loader : 'style-loader',
+                    MiniCssExtractPlugin.loader,
                     'css-loader', // translates CSS into CommonJS
                     'less-loader', // compiles Less to CSS
                 ],
                 exclude: /node_modules/
             },
             {
-                test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
+                test: /\.(woff(2)?|ttf|eot)(\?v=\d+\.\d+\.\d+)?$/,
                 use: [
                     {
                         loader: 'file-loader',
                         options: {
                             name: '[name].[ext]',
-                            outputPath: 'fonts/',
-                            publicPath: 'fonts/'
+                            outputPath: 'fonts/'
                         }
                     }
                 ]
@@ -85,7 +83,7 @@ const config = {
                 ]
             },
             {
-                test: /\.(png|svg|jpg|gif)$/,
+                test: /\.(png|jpe?g|gif|svg)$/i,
                 use: [
                     'file-loader'
                 ]
