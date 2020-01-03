@@ -1,7 +1,7 @@
 window.$ = window.jQuery = require('jquery');
 
 // Load front end styles
-import '../../styles/style.less';
+import './frontend.less';
 
 // Vue library
 window.Vue = require('vue');

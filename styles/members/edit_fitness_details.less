@@ -1,0 +1,27 @@
+.editFitnessProfile {
+    max-width: 600px;
+
+    .targetsWrap {
+        background: @secondary_color;
+        border: 1px solid #ddd;
+        padding: 20px;
+        margin: 0 0 (@margin * 2);
+
+        h3 {
+            text-align: center;
+            margin: 0 0 @margin;
+        }
+
+        .targets {
+            .rems(13);
+            display: flex;
+            justify-content: space-evenly;
+
+            span {
+                .rems(30);
+                display: block;
+                font-weight: 500;
+            }
+        }
+    }
+}
