@@ -17,6 +17,10 @@ Vue.use(VueLocalStorage);
 // Vue Resource
 import VueResource from 'vue-localstorage';
 
+// Vue Select
+Vue.component('v-select', vSelect)
+import vSelect from 'vue-select'
+
 // Lodash
 const _ = require('lodash');
 
