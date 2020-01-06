@@ -1,7 +1,7 @@
 window.$ = window.jQuery = require('jquery');
 
 // Load front end styles
-import '../../styles/style.less';
+import './frontend.less';
 
 // Vue library
 window.Vue = require('vue');
@@ -31,13 +31,7 @@ require('../../../chop/js/functions.js')
 require('../../../chop/js/plugins/vue_directives.js')
 require('../../../chop/js/plugins/vue_filters.js')
 require('../../../chop/js/plugins/mobile_menu.js')
-require('../../../chop/js/plugins/tabs.js')
 require('../../../chop/js/plugins/overlay.js')
-require('../../../chop/js/plugins/zoom.js')
-require('../../../chop/js/plugins/match_height.js')
-require('../../../chop/js/plugins/fix_height.js')
-require('../../../chop/js/plugins/hover_intent.js')
-require('../../../chop/js/plugins/number_arrows.js')
 require('../../../chop/js/plugins/fetch_polyfill.js')
 require('../../../chop/js/plugins/chop.js')
 
