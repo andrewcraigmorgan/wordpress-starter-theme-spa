@@ -45,11 +45,11 @@ require('../../../chop/js/script.js')
 // Child script
 require('../../js/script.js')
 
+// Load Vue environment
 window.addEventListener('DOMContentLoaded',function () {
-    // Load Vue environment
-    if (document.getElementsByClassName('app').length) {
+    if (document.getElementByID('app').length) {
         window.vue_environment = new Vue({
-            el: '.app'
+            el: '#app'
         });
     }
 });
