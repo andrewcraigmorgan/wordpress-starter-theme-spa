@@ -19,6 +19,9 @@ Vue.use(VueLocalStorage);
 // Vue Resource
 import VueResource from 'vue-localstorage';
 
+// Lodash
+const _ = require('lodash');
+
 // Include Slick
 import 'slick-carousel';
 
