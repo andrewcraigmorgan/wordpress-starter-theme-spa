@@ -47,7 +47,7 @@ require('../../js/script.js')
 
 // Load Vue environment
 window.addEventListener('DOMContentLoaded',function () {
-    if (document.getElementByID('app').length) {
+    if (document.getElementById('app')) {
         window.vue_environment = new Vue({
             el: '#app'
         });
