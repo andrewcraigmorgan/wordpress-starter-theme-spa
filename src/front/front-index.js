@@ -53,9 +53,6 @@ require('../../js/script.js')
 window.addEventListener('DOMContentLoaded',function () {
     // Load Vue environment
     window.vue_environment = new Vue({
-        el: '.siteWrapper',
-        data: {
-            ageValue: 18
-        }
+        el: '.siteWrapper'
     });
 });
