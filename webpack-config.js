@@ -1,6 +1,7 @@
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const is_production = process.env.NODE_ENV === 'production';
+const VueLoaderPlugin = require('vue-loader/lib/plugin');
 
 // Configuration object.
 const config = {
@@ -87,13 +88,18 @@ const config = {
                 use: [
                     'file-loader'
                 ]
+            },
+            {
+                test: /\.vue$/,
+                loader: 'vue-loader'
             }
         ]
     },
     // Add an instance of the MiniCssExtractPlugin to the plugins list
     // But remember - only for production!
     plugins: [
-        new MiniCssExtractPlugin()
+        new MiniCssExtractPlugin(),
+        new VueLoaderPlugin()
     ],
     resolve: {
         alias: {

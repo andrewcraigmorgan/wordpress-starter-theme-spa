@@ -5,6 +5,8 @@ import './frontend.less';
 
 // Vue library
 window.Vue = require('vue');
+// Vue event hub
+window.vueEventHub = new Vue();
 
 // Vee Validate
 import VeeValidate from 'vee-validate';
@@ -35,6 +37,10 @@ require('../../../chop/js/plugins/overlay.js')
 require('../../../chop/js/plugins/fetch_polyfill.js')
 require('../../../chop/js/plugins/chop.js')
 
+// Mtc Number Input
+import MtcNumberInput from '../../../chop/js/components/mtc_number_input.vue';
+Vue.component('mtc-number-input', MtcNumberInput);
+
 // Slick Carousel
 import 'slick-carousel';
 
@@ -47,6 +53,9 @@ require('../../js/script.js')
 window.addEventListener('DOMContentLoaded',function () {
     // Load Vue environment
     window.vue_environment = new Vue({
-        el: '.siteWrapper'
+        el: '.siteWrapper',
+        data: {
+            ageValue: 18
+        }
     });
 });
