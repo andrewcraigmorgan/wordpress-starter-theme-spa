@@ -38,8 +38,8 @@ require('../../../chop/js/plugins/fetch_polyfill.js')
 require('../../../chop/js/plugins/chop.js')
 
 // Mtc Number Input
-import MtcNumberInput from '../../../chop/js/components/mtc_number_input.vue';
-Vue.component('mtc-number-input', MtcNumberInput);
+//import MtcNumberInput from '../../../chop/js/components/mtc_number_input.vue';
+//Vue.component('mtc-number-input', MtcNumberInput);
 
 // Slick Carousel
 import 'slick-carousel';
