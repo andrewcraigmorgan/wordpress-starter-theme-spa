@@ -5,6 +5,8 @@ import './frontend.less';
 
 // Vue library
 window.Vue = require('vue');
+// Vue event hub
+window.vueEventHub = new Vue();
 
 // Vee Validate
 import VeeValidate from 'vee-validate';
