@@ -27,7 +27,7 @@ import vSelect from 'vue-select'
 const _ = require('lodash');
 
 // Import mtc. Overlay
-var mtcOverlay = require('mtc_overlay')
+let mtcOverlay = require('mtc_overlay')
 
 // Perfect Scrollbar (overlay requires this)
 import PerfectScrollbar from 'perfect-scrollbar';
