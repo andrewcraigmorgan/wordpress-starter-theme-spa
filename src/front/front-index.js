@@ -26,6 +26,12 @@ import vSelect from 'vue-select'
 // Lodash
 const _ = require('lodash');
 
+// Import mtc. Overlay
+let mtcOverlay = require('mtc_overlay')
+
+// Perfect Scrollbar (overlay requires this)
+import PerfectScrollbar from 'perfect-scrollbar';
+
 // Global functions
 require('../../../chop/js/functions.js')
 
@@ -33,7 +39,6 @@ require('../../../chop/js/functions.js')
 require('../../../chop/js/plugins/vue_directives.js')
 require('../../../chop/js/plugins/vue_filters.js')
 require('../../../chop/js/plugins/mobile_menu.js')
-require('../../../chop/js/plugins/overlay.js')
 require('../../../chop/js/plugins/fetch_polyfill.js')
 require('../../../chop/js/plugins/chop.js')
 
