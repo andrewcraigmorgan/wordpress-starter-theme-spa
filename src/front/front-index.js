@@ -23,9 +23,6 @@ import VueResource from 'vue-localstorage';
 Vue.component('v-select', vSelect)
 import vSelect from 'vue-select'
 
-// Lodash
-const _ = require('lodash');
-
 // Import mtc. Overlay
 let mtcOverlay = require('mtc_overlay')
 
