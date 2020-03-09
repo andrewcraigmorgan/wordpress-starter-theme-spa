@@ -103,7 +103,7 @@ const config = {
     ],
     resolve: {
         alias: {
-            vue: 'vue/dist/vue.js'
+            vue: is_production ? 'vue/dist/vue.min.js' : 'vue/dist/vue.js'
         }
     }
 };
