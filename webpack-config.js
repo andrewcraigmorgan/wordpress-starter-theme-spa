@@ -5,7 +5,7 @@ const VueLoaderPlugin = require('vue-loader/lib/plugin');
 
 // Configuration object.
 const config = {
-    // devtool: 'source-map',
+    devtool: is_production ? false : 'source-map',
     // Create the entry points.
     // One for frontend and one for the admin area.
     entry: {
