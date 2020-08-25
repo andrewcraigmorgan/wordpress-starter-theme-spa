@@ -2,6 +2,8 @@ const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const is_production = process.env.NODE_ENV === 'production';
 const VueLoaderPlugin = require('vue-loader/lib/plugin');
+const TerserJSPlugin = require('terser-webpack-plugin');
+const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin');
 
 // Configuration object.
 const config = {
@@ -21,6 +23,11 @@ const config = {
         filename: 'js/[name].js',
         // Specify the path to the JS files.
         path: __dirname + '/min',
+    },
+    // add optimization for js and css if in production
+    optimization: {
+        minimize: is_production,
+        minimizer: [new TerserJSPlugin({}), new OptimizeCSSAssetsPlugin({})],
     },
     // Setup a loader to transpile down the latest and great JavaScript so older browsers
     // can understand it.
