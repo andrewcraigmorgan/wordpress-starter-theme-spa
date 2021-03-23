@@ -1,4 +1,4 @@
-# Ignore build files
+# Development GitIgnore... remove for production sites
 
 /min
 /dynamic.less
@@ -8,7 +8,4 @@
 /composer.lock
 
 # Ignore error logs
-error_log 
-
-# Ignore wordfence-waf.php
-wordfence-waf.php
+error_log
