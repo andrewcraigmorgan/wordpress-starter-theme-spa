@@ -4,7 +4,7 @@
     "description": "Builds assets through Webpack",
     "repository": {
         "type": "git",
-        "url": "git@bitbucket.org:mtcmedia/wordpress-chop.git"
+        "url": "git@bitbucket.org:mtcmedia/wordpress-chop-child.git"
     },
     "license": "GNU General Public License (GPL)",
     "author": "mtc.",
@@ -15,29 +15,25 @@
     },
     "main": "index.js",
     "dependencies": {
-        "gulp": "3.9.*",
+        "@vue/compiler-sfc": "^3.0.11",
         "jquery": "^3.4.1",
         "node-sass": "^4.12.0",
         "normalize.css": "^8.0.1",
-        "optimize-css-assets-webpack-plugin": "^5.0.3",
+        "optimize-css-assets-webpack-plugin": "^6.0.0",
         "path": "^0.12.7",
         "regenerator-runtime": "^0.13.3",
         "replace-in-file": "^3.4.2",
         "sass": "^1.22.12",
         "sass-loader": "^8.0.0",
-        "slick-carousel": "^1.8.1",
         "terser-webpack-plugin": "^2.0.1",
         "vee-validate": "^2.1.7",
         "vue-localstorage": "^0.6.2",
-        "vue-resource": "^1.5.1",
         "vue-select": "^3.5.1",
-        "vue-style-loader": "^4.1.2",
-        "vue-tinymce-editor": "^1.6.2",
-        "vuex": "^3.1.0"
+        "vue-style-loader": "^4.1.2"
     },
     "devDependencies": {
         "@fortawesome/fontawesome-pro": "^5.10.2",
-        "css-loader": "^3.2.0",
+        "css-loader": "^5.2.5",
         "file-loader": "^4.2.0",
         "less": "^3.10.3",
         "less-loader": "^5.0.0",
@@ -46,7 +42,7 @@
         "sass-loader": "^7.1.0",
         "style-loader": "^1.0.0",
         "url-loader": "^2.1.0",
-        "vue-loader": "^15.9.0",
+        "vue-loader": "^16.2.0",
         "vue-template-compiler": "^2.6.11",
         "webpack": "^4.39.3",
         "webpack-cli": "^3.3.7"

@@ -1,9 +1,9 @@
-const path = require('path');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const is_production = process.env.NODE_ENV === 'production';
-const VueLoaderPlugin = require('vue-loader/lib/plugin');
-const TerserJSPlugin = require('terser-webpack-plugin');
-const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin');
+const path = require('path')
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+const is_production = process.env.NODE_ENV === 'production'
+const TerserJSPlugin = require('terser-webpack-plugin')
+const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin')
+const { VueLoaderPlugin } = require('vue-loader')
 
 // Configuration object.
 const config = {
@@ -98,4 +98,4 @@ const config = {
 };
 
 // Export the config object.
-module.exports = config;
+module.exports = config
