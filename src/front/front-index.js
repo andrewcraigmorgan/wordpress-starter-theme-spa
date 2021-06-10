@@ -22,9 +22,6 @@ require('../../../chop/js/functions.js')
 // Plugins
 require('../../../chop/js/plugins/mobile_menu.js')
 
-// Slick Carousel
-import 'slick-carousel'
-
 // Parent script file
 require('../../../chop/js/script.js')
 
