@@ -5,9 +5,11 @@ Description: Chop Child Theme
 Author: Andrew Morgan
 Author URI: http://bitbucket.mtcassets.com/
 Template: chop
-Version: 0.0.0
+Version: 0.0.1
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: chop-child-theme
 Tags: custom-menu, blog
+Tested up to: 5.8
+Requires PHP: 7.4
 */
