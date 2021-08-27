@@ -1,4 +1,4 @@
-window.$ = window.jQuery = require('jquery')
+window.$ = window.jQuery
 
 // Load front end styles
 import './frontend.less'

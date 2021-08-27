@@ -94,7 +94,10 @@ const config = {
             vue: is_production ? 'vue/dist/vue.min.js' : 'vue/dist/vue.js'
         },
         modules: [path.resolve(__dirname, './node_modules')]
-    }
+    },
+    externals: {
+        jquery: 'jQuery',
+    },
 };
 
 // Export the config object.
