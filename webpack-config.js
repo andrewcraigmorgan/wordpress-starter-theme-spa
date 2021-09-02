@@ -3,7 +3,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const is_production = process.env.NODE_ENV === 'production'
 const TerserJSPlugin = require('terser-webpack-plugin')
 const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin')
-const { VueLoaderPlugin } = require('vue-loader')
+const { VueLoaderPlugin } = require("vue-loader")
 
 // Configuration object.
 const config = {
@@ -97,7 +97,7 @@ const config = {
     },
     externals: {
         jquery: 'jQuery',
-    },
+    }
 };
 
 // Export the config object.

@@ -1,51 +1,48 @@
 {
-  "name": "mtc-webpack",
-  "version": "0.0.1",
-  "description": "Builds assets through Webpack",
-  "repository": {
-    "type": "git",
-    "url": "git@bitbucket.org:mtcmedia/wordpress-chop-child.git"
-  },
-  "license": "GNU General Public License (GPL)",
-  "author": "mtc.",
-  "scripts": {
-    "dev": "NODE_ENV=development webpack --mode=development --config webpack-config.js",
-    "watch": "NODE_ENV=development webpack --mode=development --watch --config webpack-config.js",
-    "production": "NODE_ENV=production webpack --mode=production --config webpack-config.js"
-  },
-  "main": "index.js",
-  "dependencies": {
-    "@vue/compiler-sfc": "^3.0.11",
-    "jquery": "^3.4.1",
-    "node-sass": "^4.12.0",
-    "normalize.css": "^8.0.1",
-    "optimize-css-assets-webpack-plugin": "^6.0.0",
-    "path": "^0.12.7",
-    "regenerator-runtime": "^0.13.3",
-    "replace-in-file": "^3.4.2",
-    "sass": "^1.22.12",
-    "sass-loader": "^8.0.0",
-    "terser-webpack-plugin": "^2.0.1",
-    "vee-validate": "^2.1.7",
-    "vue": "^2.6.12",
-    "vue-localstorage": "^0.6.2",
-    "vue-select": "^3.5.1",
-    "vue-style-loader": "^4.1.2"
-  },
-  "devDependencies": {
-    "@fortawesome/fontawesome-pro": "^5.10.2",
-    "css-loader": "^5.2.5",
-    "file-loader": "^4.2.0",
-    "less": "^3.10.3",
-    "less-loader": "^5.0.0",
-    "mini-css-extract-plugin": "^0.8.0",
-    "sass": "^1.17.4",
-    "sass-loader": "^7.1.0",
-    "style-loader": "^1.0.0",
-    "url-loader": "^2.1.0",
-    "vue-loader": "^16.2.0",
-    "vue-template-compiler": "^2.6.11",
-    "webpack": "^4.39.3",
-    "webpack-cli": "^3.3.7"
-  }
+    "name": "mtc-webpack",
+    "version": "0.0.1",
+    "description": "Builds assets through Webpack",
+    "repository": {
+        "type": "git",
+        "url": "git@bitbucket.org:mtcmedia/wordpress-chop-child.git"
+    },
+    "license": "GNU General Public License (GPL)",
+    "author": "mtc.",
+    "scripts": {
+        "dev": "NODE_ENV=development webpack --mode=development --config webpack-config.js",
+        "watch": "NODE_ENV=development webpack --mode=development --watch --config webpack-config.js",
+        "production": "NODE_ENV=production webpack --mode=production --config webpack-config.js"
+    },
+    "main": "index.js",
+    "dependencies": {
+        "node-sass": "^4.12.0",
+        "normalize.css": "^8.0.1",
+        "optimize-css-assets-webpack-plugin": "^5.0.3",
+        "path": "^0.12.7",
+        "postcss": "^8.3.6",
+        "regenerator-runtime": "^0.13.3",
+        "replace-in-file": "^3.4.2",
+        "terser-webpack-plugin": "^2.0.1",
+        "vee-validate": "^2.1.7",
+        "vue": "^2.6.14",
+        "vue-localstorage": "^0.6.2",
+        "vue-select": "^3.5.1",
+        "vue-style-loader": "^4.1.2"
+    },
+    "devDependencies": {
+        "@fortawesome/fontawesome-pro": "^5.10.2",
+        "css-loader": "^5.2.7",
+        "file-loader": "^4.2.0",
+        "less": "^3.10.3",
+        "less-loader": "^5.0.0",
+        "mini-css-extract-plugin": "^0.8.0",
+        "sass": "^1.17.4",
+        "sass-loader": "^7.1.0",
+        "style-loader": "^1.0.0",
+        "url-loader": "^2.1.0",
+        "vue-loader": "^15.9.0",
+        "vue-template-compiler": "^2.6.11",
+        "webpack": "^4.39.3",
+        "webpack-cli": "^3.3.7"
+    }
 }
