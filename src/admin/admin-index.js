@@ -3,6 +3,7 @@ import './admin.less'
 
 // Vue library
 window.Vue = require('vue')
+Vue.config.productionTip = false
 
 // Vee Validate
 import VeeValidate from 'vee-validate'

@@ -29,13 +29,12 @@ const config = {
         minimize: is_production,
         minimizer: [new TerserJSPlugin({}), new OptimizeCSSAssetsPlugin({})],
     },
-    // Setup a loader to transpile down the latest and great JavaScript so older browsers
-    // can understand it.
     module: {
         rules: [
             {
                 test: /\.css$/i,
                 use: ['style-loader', 'css-loader'],
+                exclude: /node_modules/
             },
             {
                 test: /\.less$/,
