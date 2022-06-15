@@ -4,9 +4,10 @@ const is_production = process.env.NODE_ENV === 'production'
 const TerserJSPlugin = require('terser-webpack-plugin')
 const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin')
 const { VueLoaderPlugin } = require("vue-loader")
+const webpack = require('webpack')
 
 // Configuration object.
-const config = {
+module.exports = {
     devtool: is_production ? false : 'source-map',
     // Create the entry points.
     // One for frontend and one for the admin area.
@@ -29,6 +30,8 @@ const config = {
         minimize: is_production,
         minimizer: [new TerserJSPlugin({}), new OptimizeCSSAssetsPlugin({})],
     },
+    // Setup a loader to transpile down the latest and great JavaScript so older browsers
+    // can understand it.
     module: {
         rules: [
             {
@@ -82,22 +85,24 @@ const config = {
             }
         ]
     },
-    // Add an instance of the MiniCssExtractPlugin to the plugins list
-    // But remember - only for production!
     plugins: [
         new MiniCssExtractPlugin(),
-        new VueLoaderPlugin()
+        new VueLoaderPlugin(),
+        new webpack.DefinePlugin({
+            // Drop Options API from bundle
+            __VUE_OPTIONS_API__: true,
+            __VUE_PROD_DEVTOOLS__ : false,
+        }),
     ],
     resolve: {
+        modules: [
+            path.resolve(__dirname, './node_modules'),
+        ],
         alias: {
-            vue: is_production ? 'vue/dist/vue.min.js' : 'vue/dist/vue.js'
-        },
-        modules: [path.resolve(__dirname, './node_modules')]
+            vue: path.resolve(__dirname, './node_modules/vue/dist/vue.esm-bundler.js'),
+        }
     },
     externals: {
         jquery: 'jQuery',
     }
-};
-
-// Export the config object.
-module.exports = config
+}
