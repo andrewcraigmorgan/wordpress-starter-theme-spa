@@ -1,8 +1,8 @@
 const path = require('path')
-const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const is_production = process.env.NODE_ENV === 'production'
 const TerserJSPlugin = require('terser-webpack-plugin')
-const OptimizeCSSAssetsPlugin = require('optimize-css-assets-webpack-plugin')
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+const CssMinimizerPlugin = require("css-minimizer-webpack-plugin")
 const { VueLoaderPlugin } = require("vue-loader")
 const webpack = require('webpack')
 
@@ -28,7 +28,10 @@ module.exports = {
     // add optimization for js and css if in production
     optimization: {
         minimize: is_production,
-        minimizer: [new TerserJSPlugin({}), new OptimizeCSSAssetsPlugin({})],
+        minimizer: [
+            new TerserJSPlugin({}),
+            new CssMinimizerPlugin()
+        ],
     },
     // Setup a loader to transpile down the latest and great JavaScript so older browsers
     // can understand it.
@@ -46,7 +49,6 @@ module.exports = {
                     'css-loader', // translates CSS into CommonJS
                     'less-loader', // compiles Less to CSS
                 ],
-                exclude: /node_modules/
             },
             {
                 test: /\.(woff(2)?|ttf|eot)(\?v=\d+\.\d+\.\d+)?$/,
@@ -61,17 +63,8 @@ module.exports = {
                 ]
             },
             {
-                test: /\.s(c|a)ss$/,
-                use: [
-                    'vue-style-loader',
-                    'css-loader', {
-                        loader: 'sass-loader',
-                        // Requires sass-loader@^7.0.0
-                        options: {
-                            implementation: require('sass')
-                        }
-                    }
-                ]
+                test: /.s?css$/,
+                use: [MiniCssExtractPlugin.loader, "css-loader", "sass-loader"],
             },
             {
                 test: /\.(png|jpe?g|gif|svg)$/i,
