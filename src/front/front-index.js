@@ -27,5 +27,5 @@ window.addEventListener('DOMContentLoaded',function () {
         document.body.append(tag)
     })
 
-    app.mount('.siteWrapper')
+    app.mount('#siteWrapper')
 })
