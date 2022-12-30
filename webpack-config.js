@@ -7,7 +7,6 @@ const { VueLoaderPlugin } = require('vue-loader')
 const webpack = require('webpack')
 const fs = require('fs')
 LodashModuleReplacementPlugin = require('lodash-webpack-plugin')
-const logger = require('webpack/lib/logging/runtime')
 
 const injected_variables = [
     '../chop/styles/base/mixins.less',
@@ -61,9 +60,13 @@ module.exports = {
                         loader: "less-loader",
                         options: {
                             additionalData: (content, loaderContext) => {
-                                injected_variables.forEach((item) => {
-                                    content = fs.readFileSync(item) + content
-                                })
+                                const { resourcePath, rootContext } = loaderContext
+                                const relativePath = path.relative(rootContext, resourcePath)
+                                if (relativePath !== 'src/admin/admin.less') {
+                                    injected_variables.forEach((item) => {
+                                        content = fs.readFileSync(item) + content
+                                    })
+                                }
                                 return content
                             },
                         },
