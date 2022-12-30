@@ -2,9 +2,19 @@ const path = require('path')
 const is_production = process.env.NODE_ENV === 'production'
 const TerserJSPlugin = require('terser-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
-const CssMinimizerPlugin = require("css-minimizer-webpack-plugin")
-const { VueLoaderPlugin } = require("vue-loader")
+const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
+const { VueLoaderPlugin } = require('vue-loader')
 const webpack = require('webpack')
+const fs = require('fs')
+LodashModuleReplacementPlugin = require('lodash-webpack-plugin')
+const logger = require('webpack/lib/logging/runtime')
+
+const injected_variables = [
+    '../chop/styles/base/mixins.less',
+    '../chop/styles/base/reset.less',
+    './variables.less',
+    './styles/font.less'
+];
 
 // Configuration object.
 module.exports = {
@@ -47,40 +57,38 @@ module.exports = {
                 use: [
                     MiniCssExtractPlugin.loader,
                     'css-loader', // translates CSS into CommonJS
-                    'less-loader', // compiles Less to CSS
-                ],
-            },
-            {
-                test: /\.(woff(2)?|ttf|eot)(\?v=\d+\.\d+\.\d+)?$/,
-                use: [
                     {
-                        loader: 'file-loader',
+                        loader: "less-loader",
                         options: {
-                            name: '[name].[ext]',
-                            outputPath: 'fonts/'
-                        }
-                    }
-                ]
+                            additionalData: (content, loaderContext) => {
+                                injected_variables.forEach((item) => {
+                                    content = fs.readFileSync(item) + content
+                                })
+                                return content
+                            },
+                        },
+                    },
+                ],
             },
             {
                 test: /.s?css$/,
                 use: [MiniCssExtractPlugin.loader, "css-loader", "sass-loader"],
             },
             {
-                test: /\.(png|jpe?g|gif|svg)$/i,
-                use: [
-                    'file-loader'
-                ]
-            },
-            {
                 test: /\.vue$/,
                 loader: 'vue-loader'
-            }
+            },
+            {
+                test: /\.(jpe?g|svg|png|gif|ico|eot|ttf|woff2?)(\?v=\d+\.\d+\.\d+)?$/i,
+                type: 'asset/resource',
+            },
         ]
     },
     plugins: [
         new MiniCssExtractPlugin(),
         new VueLoaderPlugin(),
+        new webpack.optimize.ModuleConcatenationPlugin(),
+        new LodashModuleReplacementPlugin,
         new webpack.DefinePlugin({
             // Drop Options API from bundle
             __VUE_OPTIONS_API__: true,
