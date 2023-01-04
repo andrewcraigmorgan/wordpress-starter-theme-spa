@@ -18,6 +18,37 @@ require('../../../chop/js/plugins/mobile_menu.js')
 // Parent script file
 require('../../../chop/js/script.js')
 
+
+
+/*
+ * Font awesome
+ */
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+app.component('fa', FontAwesomeIcon)
+
+import {
+    faBars,
+    faXmark,
+} from '@fortawesome/pro-solid-svg-icons'
+
+import {
+    faFacebookF,
+    faTwitter,
+    faLinkedinIn,
+    faInstagram,
+} from '@fortawesome/free-brands-svg-icons'
+
+library.add(
+    faBars,
+    faFacebookF,
+    faTwitter,
+    faLinkedinIn,
+    faInstagram,
+    faXmark,
+    faBars,
+)
+
 window.addEventListener('DOMContentLoaded',function () {
     const site_wrapper = document.getElementById('siteWrapper')
     const script_tags = [...site_wrapper.getElementsByTagName('script')]
