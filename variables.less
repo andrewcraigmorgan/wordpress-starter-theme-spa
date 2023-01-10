@@ -2,7 +2,6 @@
  * Widths
  */
 @wrapper_width: 1360px;
-@medium_width: 800px;
 @mobile_width: 640px;
 
 /*
@@ -12,85 +11,78 @@
 @margin: 20px;
 
 /*
- * The Grid
- */
-@gutter_width: @margin;
-@column_count: 24;
-
-/*
  * Typography
  */
-@base_font_size: 16;
+@baseFontSize: 16;
 
 /*
  * Border Radius
  */
-@border_radius: 5px;
+@borderRadius: 5px;
 
 /*
  * Colours
  */
-@border_color: #dde3e8;
-@text_color: #323232;
+@borderColor: #dde3e8;
+@textColor: #323232;
 
-@primary_color: #449bf7;
-@secondary_color: #4ed2b5;
+@primaryColor: #449bf7;
+@secondaryColor: #4ed2b5;
 
 /*
  * Dark background / Light text
  */
-@dark_color: #323232;
-@light_text_color: @light_color;
+@darkColor: #323232;
+@lightTextColor: @lightColor;
 
 /*
  * Light background / Dark text
  */
-@light_color: #edf0f2;
-@dark_text_color: @text_color;
-@med_color: #b7babc;
+@lightColor: #edf0f2;
+@darkTextColor: @textColor;
+@medColor: #b7babc;
 
 /*
  * Alert Colours
  */
-@alert_color: #e74c3c;
-@information_color: #f1c40f;
-@success_color: #2ecc71;
+@alertColor: #e74c3c;
+@informationColor: #f1c40f;
+@successColor: #2ecc71;
 
 /*
  * Misc Colours
  */
-@highlight_color: @primary_color;
-@background_color: @light_color;
-@mtc_blue: #0f55c4;
+@highlightColor: @primaryColor;
+@backgroundColor: @lightColor;
+@mtcBlue: #0f55c4;
 
 /*
  * Mobile Menu
  */
-@flyout_breakpoint: 767px;
-@flyout_width: 80%;
-@flyout_button: #fff;
-@flyout_background: rgba(50, 50, 50, 0.97);
-@flyout_transition_time: 0.3s;
+@flyoutBreakpoint: 767px;
+@flyoutWidth: 80%;
+@flyoutButton: #fff;
+@flyoutBackground: rgba(50, 50, 50, 0.97);
+@flyoutTransitionTime: 0.3s;
 
-@flyout: ~"all and (max-width: @{flyout_breakpoint})";
-@above_flyout: ~"all and (min-width: @{flyout_breakpoint})";
+@flyout: ~"all and (max-width: @{flyoutBreakpoint})";
+@aboveFlyout: ~"all and (min-width: @{flyoutBreakpoint})";
 
 /*
  * Media Query Breakpoints
  */
-@desktop: ~"all and (min-width: " (@wrapper_width + 20) ~ ")";
-@tablet: ~"all and (min-width: " (@mobile_width + 1) ~ ") and (max-width: " (@wrapper_width + 19) ~ ")";
-@medium: ~"all and (min-width: " (@medium_width + 1) ~ ") and (max-width: @{wrapper_width})";
-@mobile: ~"all and (max-width: @{mobile_width})";
+@desktop: ~"all and (min-width: " (@wrapperWidth + 20) ~ ")";
+@tablet: ~"all and (min-width: " (@mobileWidth + 1) ~ ") and (max-width: " (@wrapperWidth + 19) ~ ")";
+@mobile: ~"all and (max-width: @{@mobileWidth})";
 
 /*
  * HTML Tag
  */
 html {
-    font-size: @base_font_size + 0px;
+    font-size: @baseFontSize + 0px;
 
     &:before {
-        content: 'tablet: @{wrapper_width}, mobile: @{mobile_width}, flyout: @{flyout_breakpoint}, medium: @{medium_width}';
+        content: 'tablet: @{wrapperWidth}, mobile: @{mobileWidth}, flyout: @{flyoutBreakpoint}, medium: @{mediumWidth}';
         position: absolute;
         top: 0;
         visibility: hidden;

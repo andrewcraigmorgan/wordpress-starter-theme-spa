@@ -1,10 +1,10 @@
 {
-    "name": "shop-child-webpack",
+    "name": "chop-child-webpack",
     "version": "0.0.1",
     "description": "Builds assets through Webpack",
     "repository": {
         "type": "git",
-        "url": "git@bitbucket.org:mtcmedia/wordpress-shop-child.git"
+        "url": "git@bitbucket.org:mtcmedia/wordpress-chop-child.git"
     },
     "license": "GNU General Public License (GPL)",
     "author": "mtc.",
