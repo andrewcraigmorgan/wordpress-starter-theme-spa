@@ -18,8 +18,6 @@ require('../../../chop/js/plugins/mobile_menu.js')
 // Parent script file
 require('../../../chop/js/script.js')
 
-
-
 /*
  * Font awesome
  */
