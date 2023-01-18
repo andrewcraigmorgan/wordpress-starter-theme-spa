@@ -108,5 +108,14 @@ module.exports = {
     },
     externals: {
         jquery: 'jQuery',
-    }
+    },
+    stats: {
+        assets: false,
+        modules: false,
+        entrypoints: false,
+        hash: false,
+        version: false,
+        builtAt: false,
+        colors: true,
+    },
 }
