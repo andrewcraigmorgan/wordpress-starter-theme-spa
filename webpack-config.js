@@ -9,9 +9,9 @@ const fs = require('fs')
 LodashModuleReplacementPlugin = require('lodash-webpack-plugin')
 
 const injected_variables = [
+    './variables.less',
     '../chop/styles/base/mixins.less',
     '../chop/styles/base/reset.less',
-    './variables.less',
     './styles/font.less'
 ];
 
@@ -62,6 +62,7 @@ module.exports = {
                             additionalData: (content, loaderContext) => {
                                 const { resourcePath, rootContext } = loaderContext
                                 const relativePath = path.relative(rootContext, resourcePath)
+                                console.log(relativePath)
                                 if (relativePath !== 'src/admin/admin.less') {
                                     injected_variables.forEach((item) => {
                                         content = fs.readFileSync(item) + content
