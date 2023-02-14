@@ -62,7 +62,6 @@ module.exports = {
                             additionalData: (content, loaderContext) => {
                                 const { resourcePath, rootContext } = loaderContext
                                 const relativePath = path.relative(rootContext, resourcePath)
-                                console.log(relativePath)
                                 if (relativePath !== 'src/admin/admin.less') {
                                     injected_variables.forEach((item) => {
                                         content = fs.readFileSync(item) + content

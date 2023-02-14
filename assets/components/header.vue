@@ -40,7 +40,7 @@ const props = defineProps({
 <style lang="less">
 .headerWrap {
     position: relative;
-    background: var(--darkSectionBgColour);
+    background: var(--layerLightColour);
     z-index: 5000;
 
     header {
