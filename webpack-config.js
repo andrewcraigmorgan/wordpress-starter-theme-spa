@@ -12,7 +12,6 @@ const injected_variables = [
     './variables.less',
     '../chop/styles/base/mixins.less',
     '../chop/styles/base/reset.less',
-    './styles/font.less'
 ];
 
 // Configuration object.
