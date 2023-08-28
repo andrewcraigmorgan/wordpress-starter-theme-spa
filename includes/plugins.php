@@ -2,11 +2,6 @@
 add_filter('tgm_plugins_list', function ($plugins) {
     return [
         [
-            'name' => 'Minify HTML',
-            'slug' => 'minify-html-markup',
-            'required' => true,
-        ],
-        [
             'name' => 'Akismet Anti-Spam',
             'slug' => 'akismet',
             'required' => true,
