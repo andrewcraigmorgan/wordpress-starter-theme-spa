@@ -4,7 +4,7 @@
     >
         <header>
             <button class="menuTrigger">
-                <fa class="icon" icon="bars"></fa>
+                <FontAwesomeIcon class="icon" icon="bars"></FontAwesomeIcon>
                 <span v-html="localise.mobile_menu_trigger_text"></span>
             </button>
 
@@ -13,7 +13,7 @@
             <div class="menuMeta">
                 <div class="flyoutWrap">
                     <button class="flyoutButton">
-                        <fa class="icon" icon="xmark"></fa>
+                        <FontAwesomeIcon class="icon" icon="xmark"></FontAwesomeIcon>
                     </button>
 
                     <div class="menuWrapper" v-html="header_object.header_menu" /> <!-- .menuWrapper -->
@@ -24,6 +24,7 @@
 </template>
 
 <script setup>
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { ref } from 'vue'
 const header_object = ref(header)
 
