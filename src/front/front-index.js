@@ -1,5 +1,8 @@
 window.$ = window.jQuery
 
+const requireContext = require.context('../../styles/', true, /\.less$/);
+requireContext.keys().forEach(requireContext);
+
 // Load front end styles
 import './frontend.less'
 

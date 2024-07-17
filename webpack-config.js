@@ -5,15 +5,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 const { VueLoaderPlugin } = require('vue-loader')
 const webpack = require('webpack')
-const fs = require('fs')
 LodashModuleReplacementPlugin = require('lodash-webpack-plugin')
-
-const injected_variables = [
-    './variables.less',
-    '../chop/styles/base/mixins.less',
-    '../chop/styles/base/reset.less',
-    './styles/font.less',
-];
 
 // Configuration object.
 module.exports = {
@@ -33,7 +25,7 @@ module.exports = {
     },
     // add optimization for js and css if in production
     optimization: {
-        minimize: false,
+        minimize: is_production,
         minimizer: [
             new TerserPlugin(),
             new CssMinimizerPlugin()
@@ -54,22 +46,13 @@ module.exports = {
                     {
                         loader: "less-loader",
                         options: {
-                            additionalData: (content, loaderContext) => {
-                                const { resourcePath, rootContext } = loaderContext
-                                const relativePath = path.relative(rootContext, resourcePath)
-
-                                // Only inject the variables once
-                                if (relativePath !== 'src/admin/admin.less' && !loaderContext._variablesInjected) {
-                                    injected_variables.forEach((item) => {
-                                        content = fs.readFileSync(item) + content
-                                    })
-                                    // Mark that variables are injected to avoid repetition
-                                    loaderContext._variablesInjected = true
-                                }
-
-                                return content
-                            },
-                        },
+                            additionalData: `
+                                @import "${path.resolve(__dirname, 'variables.less')}";
+                                @import "${path.resolve(__dirname, 'mixins.less')}";
+                                @import "${path.resolve(__dirname, 'reset.less')}";
+                                @import "${path.resolve(__dirname, 'font.less')}";
+                            `
+                        }
                     },
                 ],
             },
@@ -92,7 +75,7 @@ module.exports = {
         new VueLoaderPlugin(),
         new LodashModuleReplacementPlugin,
         new webpack.DefinePlugin({
-            // Drop Options API from bundle
+            __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
             __VUE_OPTIONS_API__: true,
             __VUE_PROD_DEVTOOLS__ : false,
         }),
