@@ -39,43 +39,55 @@ app.component(
     require('../../../chop/assets/components/loading.vue').default
 )
 
-/*
- * Font awesome
- */
+// @fortawesome/pro-solid-svg-icons
+import { faBars as faBarsSolid, faXmark as faXmarkSolid } from '@fortawesome/pro-solid-svg-icons'
+import { faCartShopping, faAngleDown, faAngleLeft, faAngleRight, faSearch } from '@fortawesome/pro-solid-svg-icons'
+
+// @fortawesome/pro-regular-svg-icons
+import { faUser } from '@fortawesome/pro-regular-svg-icons'
+
+// @fortawesome/pro-duotone-svg-icons
+import { faSpinner } from '@fortawesome/pro-duotone-svg-icons'
+
+// @fortawesome/free-brands-svg-icons
+import { faFacebookF as faFacebook, faTwitter as faTwitterBrands, faLinkedinIn as faLinkedin, faInstagram as faInstagramBrands } from '@fortawesome/free-brands-svg-icons'
+
+// Then use them in your library setup
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+
 app.component('fa', FontAwesomeIcon)
 
-import {
-    faBars,
-    faXmark,
-} from '@fortawesome/pro-solid-svg-icons'
-
-import {
-    faFacebookF,
-    faTwitter,
-    faLinkedinIn,
-    faInstagram,
-} from '@fortawesome/free-brands-svg-icons'
-
 library.add(
-    faBars,
-    faFacebookF,
-    faTwitter,
-    faLinkedinIn,
-    faInstagram,
-    faXmark,
-    faBars,
+    faBarsSolid,
+    faCartShopping,
+    faAngleDown,
+    faAngleLeft,
+    faAngleRight,
+    faXmarkSolid,
+    faSearch,
+    faUser,
+    faSpinner,
+    faFacebook,
+    faTwitterBrands,
+    faLinkedin,
+    faInstagramBrands,
+    faBarsSolid // Ensure to add faBarsSolid again if you need it
 )
 
-window.addEventListener('DOMContentLoaded',function () {
-    const site_wrapper = document.getElementById('siteWrapper')
-    const script_tags = [...site_wrapper.getElementsByTagName('script')]
-    const style_tags = [...site_wrapper.getElementsByTagName('style')]
+document.onreadystatechange = function () {
+    if (document.readyState === "interactive") {
+        const site_wrapper = document.getElementById('siteWrapper')
 
-    script_tags.concat(style_tags).forEach(tag => {
-        document.body.append(tag)
-    })
+        if (site_wrapper) {
+            const script_tags = [...site_wrapper.getElementsByTagName('script')]
+            const style_tags = [...site_wrapper.getElementsByTagName('style')]
 
-    app.mount('#siteWrapper')
-})
+            script_tags.concat(style_tags).forEach(tag => {
+                document.body.append(tag)
+            })
+
+            app.mount('#siteWrapper')
+        }
+    }
+}
