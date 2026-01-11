@@ -3,9 +3,8 @@
 /min
 /dynamic.less
 /node_modules
-/package-lock.json
+.vite-hot
 /vendor
-/composer.lock
 /acf-json
 
 # Ignore error logs

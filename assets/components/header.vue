@@ -28,7 +28,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { ref } from 'vue'
 const header_object = ref(header)
 
-const localise = ref(chop_child_localise)
+const localise = ref(starter_theme_spa_localise)
 
 const props = defineProps({
     loading: {

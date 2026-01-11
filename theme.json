@@ -1,42 +1,39 @@
 {
-    "version": 2,
+    "$schema": "https://schemas.wp.org/trunk/theme.json",
+    "version": 3,
     "settings": {
+        "appearanceTools": true,
         "color": {
             "duotone": [],
             "customDuotone": false,
-            "custom": false,
+            "custom": true,
             "background": true,
             "text": true,
             "palette": [
                 {
                     "name": "Primary",
                     "slug": "primary",
-                    "color": "#50A9B5"
+                    "color": "#2f353f"
                 },
                 {
                     "name": "Secondary",
                     "slug": "secondary",
-                    "color": "#F2CDA0"
+                    "color": "#4ed2b5"
                 },
                 {
-                    "name": "Third",
-                    "slug": "third",
-                    "color": "#97C3BE"
-                },
-                {
-                    "name": "Blue",
-                    "slug": "blue",
-                    "color": "#ADD5EB"
+                    "name": "Tertiary",
+                    "slug": "tertiary",
+                    "color": "#e85d75"
                 },
                 {
                     "name": "Dark",
                     "slug": "dark",
-                    "color": "#707070"
+                    "color": "#2f353f"
                 },
                 {
                     "name": "Light",
                     "slug": "light",
-                    "color": "#F7F7F7"
+                    "color": "#f5f5f7"
                 },
                 {
                     "name": "White",
@@ -56,31 +53,51 @@
             "customTextTransforms": true,
             "fontFamilies": [
                 {
-                    "fontFamily": "-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Oxygen-Sans,Ubuntu,Cantarell, \"Helvetica Neue\",sans-serif",
-                    "slug": "system-font",
-                    "name": "System Font"
+                    "fontFamily": "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+                    "slug": "inter",
+                    "name": "Inter"
                 },
                 {
-                    "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif",
-                    "slug": "helvetica-arial",
-                    "name": "Helvetica or Arial"
+                    "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif",
+                    "slug": "system-font",
+                    "name": "System Font"
                 }
             ]
         },
         "spacing": {
-            "customMargin": false,
+            "customMargin": true,
             "customPadding": true,
-            "units": [ "px", "em", "rem", "vh", "vw" ]
+            "units": ["px", "em", "rem", "vh", "vw", "%"],
+            "spacingSizes": [
+                {"name": "XS", "slug": "10", "size": "10px"},
+                {"name": "S", "slug": "20", "size": "20px"},
+                {"name": "M", "slug": "30", "size": "30px"},
+                {"name": "L", "slug": "40", "size": "40px"},
+                {"name": "XL", "slug": "50", "size": "50px"},
+                {"name": "XXL", "slug": "60", "size": "60px"}
+            ]
         },
         "border": {
-            "customColor": true,
-            "customRadius": true,
-            "customStyle": true,
-            "customWidth": true
+            "color": true,
+            "radius": true,
+            "style": true,
+            "width": true
         },
         "layout": {
             "contentSize": "1000px",
-            "wideSize": "1300px"
+            "wideSize": "1360px"
         }
-    }
+    },
+    "templateParts": [
+        {
+            "name": "header",
+            "title": "Header",
+            "area": "header"
+        },
+        {
+            "name": "footer",
+            "title": "Footer",
+            "area": "footer"
+        }
+    ]
 }

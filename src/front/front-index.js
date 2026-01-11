@@ -1,7 +1,7 @@
 window.$ = window.jQuery
 
-const requireContext = require.context('../../styles/', true, /\.less$/);
-requireContext.keys().forEach(requireContext);
+// Import all LESS files from styles directory
+const styleModules = import.meta.glob('../../styles/**/*.less', { eager: true })
 
 // Load front end styles
 import './frontend.less'
@@ -13,31 +13,21 @@ const app = createApp({
 })
 
 // Global functions
-require('../../../chop/js/translate_css_breakpoints_to_js.js')
+import '@parent/js/translate_css_breakpoints_to_js.js'
 
 // Plugins
-require('../../../chop/js/plugins/mobile_menu.js')
+import '@parent/js/plugins/mobile_menu.js'
 
 // Parent script file
-require('../../../chop/js/script.js')
+import '@parent/js/script.js'
 
-// Site Logo
-app.component(
-    'site-logo',
-    require('../../../chop/assets/components/site_logo.vue').default
-)
-
-// Site Header
-app.component(
-    'site-header',
-    require('../../assets/components/header.vue').default
-)
+// Site Logo (kept for potential use in other components)
+import SiteLogo from '@parent/assets/components/site_logo.vue'
+app.component('site-logo', SiteLogo)
 
 // Loader
-app.component(
-    'loading',
-    require('../../../chop/assets/components/loading.vue').default
-)
+import Loading from '@parent/assets/components/loading.vue'
+app.component('loading', Loading)
 
 // @fortawesome/pro-solid-svg-icons
 import { faBars as faBarsSolid, faXmark as faXmarkSolid } from '@fortawesome/pro-solid-svg-icons'

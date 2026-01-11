@@ -17,11 +17,11 @@ class Localise
     {
         if (!is_admin()) {
             $translation_strings = [
-                'mobile_menu_trigger_text' => __('Menu', 'chop-child')
+                'mobile_menu_trigger_text' => __('Menu', 'starter-theme-spa')
             ];
 
             wp_localize_script('minified-scripts',
-                'chop_child_localise',
+                'starter_theme_spa_localise',
                 $translation_strings
             );
         }

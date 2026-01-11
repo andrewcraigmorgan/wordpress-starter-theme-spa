@@ -1,15 +1,15 @@
 /*
-Theme Name: Chop child theme
-Theme URI: https://www.mtcmedia.co.uk
-Description: Chop Child Theme
-Author: mtc.
-Author URI: http://bitbucket.mtcassets.com/
-Template: chop
-Version: 0.0.1
+Theme Name: WordPress Starter Theme SPA
+Theme URI: https://github.com/andrewcraigmorgan/wordpress-starter-theme-spa
+Description: WordPress Starter Theme SPA Child Theme (Vue + Vite)
+Author: Andrew Craig Morgan
+Author URI: https://github.com/andrewcraigmorgan
+Template: wordpress-starter-theme
+Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: chop-child-theme
-Tags: custom-menu, blog
-Tested up to: 5.8
-Requires PHP: 7.4
+Text Domain: starter-theme-spa
+Tags: custom-menu, blog, vue, vite, spa
+Tested up to: 6.7
+Requires PHP: 8.2
 */
